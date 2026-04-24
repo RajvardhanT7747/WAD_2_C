@@ -1,0 +1,48 @@
+<div class="users-container">
+  <div class="header">
+    <h1>All Registered Users</h1>
+    <p>Viewing {{ usersList.length }} users in the system.</p>
+  </div>
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="users-table" *ngIf="usersList.length > 0; else noUsers">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>City</th>
+            <th>Gender</th>
+            <th>Hobbies</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of usersList">
+            <td><strong>{{ user.name }}</strong></td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.mobile }}</td>
+            <td>{{ user.city }}</td>
+            <td>
+              <span class="badge" [ngClass]="user.gender.toLowerCase()">
+                {{ user.gender }}
+              </span>
+            </td>
+            <td>
+              <div class="hobbies-list">
+                <span class="hobby-tag" *ngFor="let hobby of user.hobbies">{{ hobby }}</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #noUsers>
+      <div class="empty-state">
+        <p>No users registered yet.</p>
+        <button class="btn-primary" routerLink="/register">Register a User</button>
+      </div>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+<div class="auth-container" style="max-width: 500px">
+  <h2>Register</h2>
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" formControlName="name" placeholder="Enter your name">
+      @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+        <small class="error-text">Only alphabets and spaces allowed (Required)</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="mobile">Mobile</label>
+      <input type="text" id="mobile" formControlName="mobile" placeholder="Enter mobile number">
+      @if (registerForm.get('mobile')?.invalid && registerForm.get('mobile')?.touched) {
+        <small class="error-text">10 digits, must start with 6–9</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" formControlName="email" placeholder="Enter your email">
+      @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+        <small class="error-text">Only Gmail addresses allowed</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" formControlName="password" placeholder="Enter password">
+      @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+        <small class="error-text">Min 8 chars, 1 capital, 1 digit, 1 special (# @ $)</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" formControlName="dob">
+      @if (registerForm.get('dob')?.errors?.['required'] && registerForm.get('dob')?.touched) {
+        <small class="error-text">DOB is required</small>
+      }
+      @if (registerForm.get('dob')?.errors?.['invalidAge'] && registerForm.get('dob')?.touched) {
+        <small class="error-text">You must be between 18 and 60 years old.</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="address">Address</label>
+      <textarea id="address" formControlName="address" rows="3"></textarea>
+      @if (registerForm.get('address')?.invalid && registerForm.get('address')?.touched) {
+        <small class="error-text">Address is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="city">City</label>
+      <select id="city" formControlName="city">
+        <option value="">Select</option>
+        <option value="Pune">Pune</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi">Delhi</option>
+      </select>
+      @if (registerForm.get('city')?.invalid && registerForm.get('city')?.touched) {
+        <small class="error-text">City is required</small>
+      }
+    </div>
+
+    <div class="form-group" style="flex-direction: row; align-items: center; gap: 1rem">
+      <label style="margin: 0">Gender:</label>
+      <label style="font-weight: normal; margin: 0">
+        <input type="radio" formControlName="gender" value="Male"> Male
+      </label>
+      <label style="font-weight: normal; margin: 0">
+        <input type="radio" formControlName="gender" value="Female"> Female
+      </label>
+    </div>
+    @if (registerForm.get('gender')?.invalid && registerForm.get('gender')?.touched) {
+      <small class="error-text" style="margin-top: -1rem; margin-bottom: 1rem">Gender is required</small>
+    }
+
+    <div class="form-group">
+      <label>Hobbies:</label>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap">
+        @for (hobby of hobbiesList; track hobby) {
+          <label style="font-weight: normal">
+            <input type="checkbox" [value]="hobby" (change)="onHobbyChange($event)"> {{ hobby }}
+          </label>
+        }
+        <label style="font-weight: normal">
+          <input type="checkbox" (change)="onOtherHobbyChange($event)"> Other
+        </label>
+      </div>
+    </div>
+    
+    @if (registerForm.get('otherHobbySelected')?.value) {
+      <div class="form-group">
+        <input type="text" formControlName="otherHobbyText" placeholder="Specify other hobby">
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="error-box">{{ errorMessage }}</div>
+    }
+
+    <button type="submit" class="btn btn-primary">Register</button>
+  </form>
+  <p class="switch-link">Already have an account? <a routerLink="/login">Login here</a></p>
+</div>

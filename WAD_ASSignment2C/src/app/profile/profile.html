@@ -1,0 +1,52 @@
+<div class="profile-container" style="max-width: 600px">
+  @if (user) {
+    <h2>User Profile</h2>
+    <div class="user-card">
+      <div class="info-group">
+        <label>Name:</label>
+        <span>{{ user.name }}</span>
+      </div>
+      <div class="info-group">
+        <label>Email:</label>
+        <span>{{ user.email }}</span>
+      </div>
+      <div class="info-group">
+        <label>Mobile:</label>
+        <span>{{ user.mobile }}</span>
+      </div>
+      <div class="info-group">
+        <label>Date of Birth:</label>
+        <span>{{ user.dob }}</span>
+      </div>
+      <div class="info-group">
+        <label>Address:</label>
+        <span>{{ user.address }}</span>
+      </div>
+      <div class="info-group">
+        <label>City:</label>
+        <span>{{ user.city }}</span>
+      </div>
+      <div class="info-group">
+        <label>Gender:</label>
+        <span>{{ user.gender }}</span>
+      </div>
+      <div class="info-group" style="flex-direction: column; align-items: flex-start; gap: 0.5rem">
+        <label>Hobbies:</label>
+        <div>
+          @if (user.hobbies.length > 0) {
+            <ul style="margin: 0; padding-left: 1.5rem">
+              @for (hobby of user.hobbies; track hobby) {
+                <li>{{ hobby }}</li>
+              }
+            </ul>
+          } @else {
+            <span>None</span>
+          }
+        </div>
+      </div>
+      <button (click)="logout()" class="btn btn-secondary">Logout</button>
+    </div>
+  } @else {
+    <p>Loading...</p>
+  }
+</div>
